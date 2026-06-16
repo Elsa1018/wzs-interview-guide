@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>面试指引 - 微智盛科技</title>
+<style>
+  :root {
+    --primary: #1B6DC8;
+    --primary-light: #E8F1FB;
+    --primary-dark: #1459A3;
+    --accent: #FF7B42;
+    --accent-light: #FFF3ED;
+    --success: #27AE60;
+    --success-light: #EDFBF3;
+    --text-dark: #2D3436;
+    --text-medium: #636E72;
+    --text-light: #959DA5;
+    --bg: #F8FAFE;
+    --card: #FFFFFF;
+    --border: #EEF1F5;
+    --shadow: 0 2px 12px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 20px rgba(0,0,0,0.08);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --radius-xs: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text-dark);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .page {
+    max-width: 480px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+  }
+
+  /* ========== HERO ========== */
+  .hero {
+    background: linear-gradient(155deg, #1A5DA8 0%, #1B6DC8 35%, #2585D9 70%, #1A5DA8 100%);
+    padding: 40px 28px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Decorative bubbles */
+  .hero-bubbles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .hero-bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .hero-bubble:nth-child(1) { width: 260px; height: 260px; top: -80px; right: -60px; background: rgba(255,255,255,0.05); }
+  .hero-bubble:nth-child(2) { width: 160px; height: 160px; top: 60px; left: -40px; background: rgba(255,255,255,0.07); }
+  .hero-bubble:nth-child(3) { width: 100px; height: 100px; top: 200px; right: 30px; background: rgba(255,255,255,0.08); }
+  .hero-bubble:nth-child(4) { width: 200px; height: 200px; bottom: -60px; left: -50px; background: rgba(255,255,255,0.05); }
+  .hero-bubble:nth-child(5) { width: 120px; height: 120px; bottom: 80px; right: -30px; background: rgba(255,255,255,0.06); }
+  .hero-bubble:nth-child(6) { width: 70px; height: 70px; top: 120px; left: 60px; background: rgba(255,255,255,0.1); }
+  .hero-bubble:nth-child(7) { width: 50px; height: 50px; top: 80px; right: 100px; background: rgba(255,255,255,0.09); }
+  .hero-bubble:nth-child(8) { width: 90px; height: 90px; bottom: 150px; right: 80px; background: rgba(255,255,255,0.07); }
+
+  /* Hero badge */
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #fff;
+    font-size: 13px;
+    padding: 8px 20px;
+    border-radius: 24px;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+    border: 1px solid rgba(255,255,255,0.2);
+    letter-spacing: 0.5px;
+  }
+
+  /* Logo + Teendow */
+  .hero-logo-group {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 16px;
+  }
+
+  .hero-logo {
+    width: 100px;
+    height: auto;
+    filter: brightness(0) invert(1) drop-shadow(0 2px 6px rgba(0,0,0,0.25));
+  }
+
+  .hero-logo-text {
+    display: block;
+    font-size: 15px;
+    color: rgba(255,255,255,0.75);
+    font-weight: 500;
+    letter-spacing: 3px;
+    margin-top: 4px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 1;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+
+  .hero .subtitle-main {
+    font-size: 15px;
+    color: rgba(255,255,255,0.9);
+    position: relative;
+    z-index: 1;
+    line-height: 1.6;
+    margin-bottom: 4px;
+  }
+
+  .hero .subtitle-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    position: relative;
+    z-index: 1;
+    line-height: 1.7;
+    max-width: 320px;
+  }
+
+  /* CTA Button */
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 28px;
+    padding: 14px 40px;
+    background: #fff;
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 28px;
+    text-decoration: none;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .hero-cta:active {
+    transform: scale(0.96);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+
+  .hero-cta .cta-arrow {
+    font-size: 16px;
+    transition: transform 0.2s;
+  }
+
+  .hero-cta:active .cta-arrow {
+    transform: translateY(3px);
+  }
+
+  /* Scroll hint */
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    color: rgba(255,255,255,0.55);
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    animation: bounce 2s infinite;
+  }
+
+  .hero-scroll-arrow {
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* Wave divider at bottom */
+  .hero-wave {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    z-index: 2;
+  }
+
+  .hero-wave svg { display: block; width: 100%; }
+
+  /* ========== SECTION ========== */
+  .section {
+    padding: 0 20px;
+    margin-top: 24px;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+    padding-left: 2px;
+  }
+
+  .section-title .icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .icon-blue { background: var(--primary-light); color: var(--primary); }
+  .icon-orange { background: var(--accent-light); color: var(--accent); }
+  .icon-green { background: var(--success-light); color: var(--success); }
+
+  /* ========== CARD ========== */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+
+  .card-highlight {
+    border-left: 4px solid var(--primary);
+  }
+
+  .card-accent {
+    border-left: 4px solid var(--accent);
+  }
+
+  .card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card p {
+    font-size: 14px;
+    color: var(--text-medium);
+    line-height: 1.7;
+    margin-bottom: 8px;
+  }
+
+  .card p:last-child { margin-bottom: 0; }
+
+  /* ========== COMPANY INFO ========== */
+  .company-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    margin: -20px 20px 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .company-card .logo-sm {
+    width: 48px;
+    height: auto;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+  }
+
+  .company-card .company-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+
+  .company-card .address {
+    font-size: 13px;
+    color: var(--text-medium);
+    line-height: 1.6;
+  }
+
+  .company-card .tag-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .company-card .tag {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 12px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 500;
+  }
+
+  /* ========== TRAVEL OPTION CARDS ========== */
+  .travel-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    padding: 24px 20px 0;
+  }
+
+  .travel-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px 16px 24px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .travel-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+  }
+
+  .travel-card.subway::before { background: var(--primary); }
+  .travel-card.drive::before { background: var(--accent); }
+
+  .travel-card:active {
+    transform: scale(0.97);
+    box-shadow: var(--shadow-md);
+  }
+
+  .travel-card .travel-icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .travel-card .travel-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+  }
+
+  .travel-card .travel-desc {
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+
+  .travel-card .travel-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--primary);
+    font-weight: 600;
+    margin-top: 14px;
+  }
+
+  .travel-card.drive .travel-arrow { color: var(--accent); }
+
+  /* ========== SUBWAY ROUTE ========== */
+  .route-step {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px 0;
+    position: relative;
+  }
+
+  .route-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 42px;
+    bottom: 0;
+    width: 2px;
+    background: var(--primary-light);
+    border-radius: 1px;
+  }
+
+  .route-dot {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    z-index: 1;
+  }
+
+  .route-dot.station { background: var(--primary); }
+  .route-dot.exit { background: var(--accent); }
+  .route-dot.walk { background: var(--success); }
+  .route-dot.arrive { background: var(--primary); }
+
+  .route-content h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+
+  .route-content p {
+    font-size: 13px;
+    color: var(--text-medium);
+    line-height: 1.6;
+  }
+
+  /* ========== PARKING ========== */
+  .parking-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .parking-item {
+    background: var(--bg);
+    border-radius: var(--radius-xs);
+    padding: 12px;
+    text-align: center;
+  }
+
+  .parking-item .val {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 2px;
+  }
+
+  .parking-item .lbl {
+    font-size: 12px;
+    color: var(--text-light);
+  }
+
+  .parking-item.full {
+    grid-column: 1 / -1;
+  }
+
+  /* ========== FEE TABLE ========== */
+  .fee-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 13px;
+  }
+
+  .fee-table th {
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 600;
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 12px;
+  }
+
+  .fee-table th:first-child { border-radius: 8px 0 0 0; }
+  .fee-table th:last-child { border-radius: 0 8px 0 0; }
+
+  .fee-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-medium);
+  }
+
+  .fee-table tr:last-child td:first-child { border-radius: 0 0 0 8px; }
+  .fee-table tr:last-child td:last-child { border-radius: 0 0 8px 0; }
+
+  /* ========== INTERVIEW FLOW ========== */
+  .flow-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .flow-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 0;
+    position: relative;
+  }
+
+  .flow-item:not(:last-child) {
+    border-bottom: 1px dashed var(--border);
+  }
+
+  .flow-num {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+
+  .flow-num.active {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .flow-num.wait {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+
+  .flow-info h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 2px;
+  }
+
+  .flow-info p {
+    font-size: 13px;
+    color: var(--text-medium);
+    margin: 0;
+  }
+
+  /* ========== TIP BADGE ========== */
+  .tip-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
+  .tip-info { background: var(--primary-light); color: var(--primary); }
+  .tip-warn { background: var(--accent-light); color: var(--accent); }
+  .tip-good { background: var(--success-light); color: var(--success); }
+
+  /* ========== IMAGE PREVIEW CARD ========== */
+  .img-preview-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin: 16px 0;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .img-preview-card:active { transform: scale(0.98); }
+  .img-preview-card img {
+    width: 100%; height: 180px;
+    object-fit: cover;
+    display: block;
+  }
+  .img-preview-footer {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 16px;
+    background: var(--bg);
+    font-size: 13px; color: var(--primary); font-weight: 600;
+  }
+  .img-preview-footer .zoom-icon {
+    font-size: 16px;
+  }
+  /* ========== LIGHTBOX ========== */
+  .lightbox-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 9999;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+    padding: 20px;
+  }
+  .lightbox-overlay.show {
+    opacity: 1; pointer-events: auto;
+  }
+  .lightbox-overlay img {
+    max-width: 100%; max-height: 90vh;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+  .lightbox-close {
+    position: absolute; top: 16px; right: 16px;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    color: #fff; font-size: 22px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; border: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lightbox-close:active { background: rgba(255,255,255,0.35); }
+
+  /* ========== CONTACT ========== */
+  .contact-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .contact-item {
+    flex: 1;
+    min-width: 140px;
+    background: var(--card);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .contact-item:active {
+    transform: scale(0.97);
+    box-shadow: var(--shadow-md);
+  }
+
+  .contact-item .contact-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    font-size: 20px;
+  }
+
+  .contact-item .contact-label {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 4px;
+  }
+
+  .contact-item .contact-value {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-dark);
+    word-break: break-all;
+  }
+
+  /* ========== IMPORTANT NOTICE ========== */
+  .notice-card {
+    background: linear-gradient(135deg, #FFF8F3 0%, #FFEDE2 100%);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .notice-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .notice-content h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .notice-content p {
+    font-size: 13px;
+    color: #8B6B52;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ========== FOOTER ========== */
+  .footer {
+    text-align: center;
+    padding: 32px 20px 20px;
+    color: var(--text-light);
+    font-size: 12px;
+  }
+
+  .footer .logo-footer {
+    width: 80px;
+    height: auto;
+    margin-bottom: 12px;
+    opacity: 0.7;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.08));
+  }
+
+  /* ========== UTILITIES ========== */
+  .text-primary { color: var(--primary); }
+  .text-accent { color: var(--accent); }
+  .text-success { color: var(--success); }
+  .text-bold { font-weight: 600; }
+
+  .mt-8 { margin-top: 8px; }
+  .mt-12 { margin-top: 12px; }
+  .mt-16 { margin-top: 16px; }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 0;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ==================== HERO ==================== -->
+  <div class="hero">
+    <!-- Decorative bubbles -->
+    <div class="hero-bubbles">
+      <div class="hero-bubble"></div>
+      <div class="hero-bubble"></div>
+      <div class="hero-bubble"></div>
+      <div class="hero-bubble"></div>
+      <div class="hero-bubble"></div>
+      <div class="hero-bubble"></div>
+      <div class="hero-bubble"></div>
+      <div class="hero-bubble"></div>
+    </div>
+
+    <div class="hero-logo-group">
+      <img class="hero-logo" src="assets/logo-transparent.png" alt="WZS" onerror="this.style.display='none'">
+    </div>
+
+    <h1>面试指引</h1>
+    <p class="subtitle-desc">
+      从出行路线到面试流程，每一步我们都为你准备好了。这份指引帮你轻松到达，安心面试。
+    </p>
+
+    <a class="hero-cta" href="#travel-options">
+      开始查看<span class="cta-arrow">↓</span>
+    </a>
+
+    <div class="hero-scroll-hint">
+      <span>向下滑动</span>
+      <span class="hero-scroll-arrow">↓</span>
+    </div>
+
+    <div class="hero-wave">
+      <svg viewBox="0 0 480 40" preserveAspectRatio="none">
+        <path d="M0,20 C120,40 240,0 480,20 L480,40 L0,40 Z" fill="#F8FAFE"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ==================== 公司信息 ==================== -->
+  <div class="company-card">
+    <img class="logo-sm" src="assets/logo-transparent.png" alt="WZS" onerror="this.style.display='none'">
+    <div class="company-name">微智盛科技</div>
+    <div class="address">
+      深圳市龙岗区坂田街道雅宝路8号<br>
+      星河双子塔·东塔 34楼整层
+    </div>
+    <div class="tag-row">
+      <span class="tag">国家高新技术企业</span>
+      <span class="tag">小家电出海</span>
+      <span class="tag">180-200人</span>
+    </div>
+  </div>
+
+  <!-- ==================== 出行方式选择 ==================== -->
+  <div class="travel-options" id="travel-options">
+    <a class="travel-card subway" href="subway.html">
+      <span class="travel-icon">🚇</span>
+      <div class="travel-title">地铁出行</div>
+      <div class="travel-desc">10号线雅宝站 B出口<br>步行约 3-5 分钟</div>
+      <span class="travel-arrow">查看详情 →</span>
+    </a>
+
+    <a class="travel-card drive" href="driving.html">
+      <span class="travel-icon">🚗</span>
+      <div class="travel-title">自驾出行</div>
+      <div class="travel-desc">双子塔停车场<br>首小时免费</div>
+      <span class="travel-arrow">查看详情 →</span>
+    </a>
+  </div>
+
+  <!-- ==================== 面试流程 ==================== -->
+  <div class="section" id="flow">
+    <div class="section-title">
+      <div class="icon icon-green">📋</div>
+      面试流程
+    </div>
+
+    <div class="card">
+      <div class="flow-list">
+        <div class="flow-item">
+          <div class="flow-num active">1</div>
+          <div class="flow-info">
+            <h4>到达前台</h4>
+            <p>到达 34 楼后前往前台，告知<span class="text-bold">行政同事</span>你是来参加面试的</p>
+          </div>
+        </div>
+
+        <div class="flow-item">
+          <div class="flow-num active">2</div>
+          <div class="flow-info">
+            <h4>扫码登记</h4>
+            <p>扫描前台二维码完成来访登记</p>
+          </div>
+        </div>
+
+        <div class="flow-item">
+          <div class="flow-num active">3</div>
+          <div class="flow-info">
+            <h4>HR 初试</h4>
+            <p>由 HR 进行初步面试沟通</p>
+          </div>
+        </div>
+
+        <div class="flow-item">
+          <div class="flow-num wait">4</div>
+          <div class="flow-info">
+            <h4>部门复试</h4>
+            <p>初试通过后，由<span class="text-bold">部门负责人</span>进行复试</p>
+          </div>
+        </div>
+
+        <div class="flow-item">
+          <div class="flow-num wait">5</div>
+          <div class="flow-info">
+            <h4>终试</h4>
+            <p>视岗位情况，可能安排终试环节</p>
+          </div>
+        </div>
+      </div>
+      <div class="tip-badge tip-info mt-16">💡 具体面试流程视岗位而定，以上为一般流程</div>
+    </div>
+  </div>
+
+  <!-- ==================== 重要提示 ==================== -->
+  <div class="section" id="notice">
+    <div class="notice-card">
+      <div class="notice-icon">📌</div>
+      <div class="notice-content">
+        <h4>关于面试材料</h4>
+        <p>不需要自带简历和作品集，我们会提前为你准备。<br>
+        如果你发给我们的不是最新版，或你想展示更多内容，欢迎自备补充文件。</p>
+      </div>
+    </div>
+
+    <div class="notice-card" style="background: linear-gradient(135deg, #EDF6FF 0%, #DCEBFA 100%);">
+      <div class="notice-icon">📞</div>
+      <div class="notice-content">
+        <h4 style="color: var(--primary);">如果前台无人</h4>
+        <p style="color: #4A6A8A;">可直接拨打 HR 联系方式，或拨打前台电话与行政同事取得联系。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 联系方式 ==================== -->
+  <div class="section" id="contact">
+    <div class="section-title">
+      <div class="icon icon-blue">📱</div>
+      联系方式
+    </div>
+
+    <div class="contact-row">
+      <a class="contact-item" href="tel:0755-21033001">
+        <div class="contact-icon" style="background: var(--primary-light); color: var(--primary);">📞</div>
+        <div class="contact-label">前台电话</div>
+        <div class="contact-value">0755-21033001</div>
+      </a>
+
+      <div class="contact-item">
+        <div class="contact-icon" style="background: var(--accent-light); color: var(--accent);">📍</div>
+        <div class="contact-label">公司地址</div>
+        <div class="contact-value" style="font-size:13px;">星河双子塔·东塔 34楼</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <div class="footer">
+    <img class="logo-footer" src="assets/logo-transparent.png" alt="WZS" onerror="this.style.display='none'">
+    <p>微智盛科技</p>
+    <p>助力中国小家电品牌出海</p>
+    <p class="mt-8" style="opacity:0.5;">期待与你相见 · 祝你面试顺利 🍀</p>
+  </div>
+
+</div>
+
+<!-- ==================== LIGHTBOX ==================== -->
+<div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+function openLightbox(src) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('show');
+  document.body.style.overflow = '';
+}
+  // Auto phone call prompt on mobile
+  document.querySelectorAll('a[href^="tel:"]').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      // Native behavior handles the call
+    });
+  });
+</script>
+</body>
+</html>
